@@ -5,6 +5,12 @@
 
 *Adapted from "Associating Devices with Access Points Using Credentials," [WO/2022/232740](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2022232740), published November 3, 2022, with modifications to reflect the architecture of the project.*
 
+## Related Project
+
+An ESP32 implementation based on ESP-IDF is available as a separate repository, focused on the uplink frame transmission component of IEEE 802.11bc.
+
+Visit [ESP32 802.11bc Implementation](https://github.com/ichenglin/ebcs-esp32).
+
 ## Setup Environment
 
 Setup python virtual environment and install dependencies:
