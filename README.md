@@ -74,8 +74,17 @@ Install the following packages using either the OpenWrt CLI or the LuCI web inte
 | python3        | 3.13.18-r1     |
 | python3-dotenv | 1.0.1-r1       |
 | scapy          | 2.6.1-r1       |
+
+The following packages are only required if you want to clone or manage the repository directly on your OpenWrt device using Git.
+
+| Package        | Tested Version |
+|----------------|----------------|
 | git 	         | 2.50.2-r1      |
 | git-http       | 2.50.2-r1      |
+
+> [!TIP]
+> Cloning this repository over HTTPS is the easiest method,
+> as it does not require configuring SSH keys on the OpenWrt router.
 
 #### Option 1: CLI
 
