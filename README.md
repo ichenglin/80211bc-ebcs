@@ -5,6 +5,23 @@
 
 *Adapted from "Associating Devices with Access Points Using Credentials," [WO/2022/232740](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2022232740), published November 3, 2022, with modifications to reflect the architecture of the project.*
 
+## Table of Contents
+
+- [Related Project](#related-project)
+- [Linux Deployment](#linux-deployment)
+  - [Setup Environment](#setup-environment)
+  - [Monitor Mode](#monitor-mode)
+  - [Run Device/Station/Destination](#run-devicestationdestination)
+- [OpenWrt Deployment](#openwrt-deployment)
+  - [Install Packages](#install-packages)
+    - [Option 1: CLI](#option-1-cli)
+    - [Option 2: LuCI](#option-2-luci)
+  - [Setup Environment](#setup-environment-1)
+  - [Monitor Interface](#monitor-interface)
+  - [Run Device/Station/Destination](#run-devicestationdestination-1)
+- [Wireshark Monitoring](#wireshark-monitoring)
+- [References](#references)
+
 ## Related Project
 
 An ESP32 implementation based on ESP-IDF is available as a separate repository, focused on the uplink frame transmission component of IEEE 802.11bc.
@@ -40,18 +57,10 @@ Adjust the interface mode and channel:
 sudo bin/intf.sh -i <interface> [-m <monitor|managed>] [-c <channel>]
 ```
 
-### Run Device/Station
+### Run Device/Station/Destination
 
 ```bash
 sudo .venv/bin/python -m <src.device|src.station|src.destination>
-```
-
-### Wireshark Monitoring
-
-Filter packets by action value:
-
-```text
-wlan.fixed.publicact == <0x33|0x34|0x35>
 ```
 
 ## OpenWrt Deployment
@@ -96,7 +105,14 @@ Alternatively, you can install the required packages through the LuCI web interf
 - Update the package lists.
 - Search for and install each of the required packages listed above.
 
-### Add Monitor Interface
+### Setup Environment
+
+Copy and populate the `.env` file with your configuration:
+```bash
+cp .env.example .env
+```
+
+### Monitor Interface
 
 First, identify the wireless PHY associated with your wireless interface:
 
@@ -115,7 +131,7 @@ iw phy <PHY> interface add <INTERFACE> type monitor
 ip link set <INTERFACE> up
 ```
 
-### Run Device/Station
+### Run Device/Station/Destination
 
 ```bash
 python3 -m <src.device|src.station|src.destination>
@@ -125,6 +141,14 @@ python3 -m <src.device|src.station|src.destination>
 > OpenWrt's default administrative shell typically runs as root,
 > so if you are logged in as the root user,
 > you do not need to prefix commands with sudo.
+
+## Wireshark Monitoring
+
+Filter packets by action value:
+
+```text
+wlan.fixed.publicact == <0x33|0x34|0x35>
+```
 
 ## References
 
