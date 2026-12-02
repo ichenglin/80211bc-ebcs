@@ -11,6 +11,8 @@ An ESP32 implementation based on ESP-IDF is available as a separate repository, 
 
 Visit [ESP32 802.11bc Implementation](https://github.com/ichenglin/ebcs-esp32).
 
+# Linux Deployment
+
 ## Setup Environment
 
 Setup python virtual environment and install dependencies:
@@ -52,7 +54,79 @@ Filter packets by action value:
 wlan.fixed.publicact == <0x33|0x34|0x35>
 ```
 
-## References
+# OpenWrt Deployment
+
+## Install Packages
+
+Install the following packages using either the OpenWrt CLI or the LuCI web interface:
+
+| Package        | Tested Version |
+|----------------|----------------|
+| python3        | 3.13.18-r1     |
+| python3-dotenv | 1.0.1-r1       |
+| scapy          | 2.6.1-r1       |
+| git 	         | 2.50.2-r1      |
+| git-http       | 2.50.2-r1      |
+
+### Option 1: CLI
+
+OpenWrt uses [different package managers](https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet) depending on the version:
+
+- **OpenWrt 25.12+:** apk
+- **Older Versions:** opkg
+
+Use the package manager corresponding to your OpenWrt version:
+
+```bash
+# OpenWrt 25.12+
+apk update
+apk add python3 python3-dotenv scapy git git-http
+
+# older versions
+opkg update
+opkg install python3 python3-dotenv scapy git git-http
+```
+
+### Option 2: LuCI
+
+Alternatively, you can install the required packages through the LuCI web interface:
+
+- Log in to LuCI.
+- Navigate to **System → Software**.
+- Update the package lists.
+- Search for and install each of the required packages listed above.
+
+## Add Monitor Interface
+
+First, identify the wireless PHY associated with your wireless interface:
+
+```bash
+iw dev
+```
+
+Then, create a monitor-mode interface using the following commands.
+Replace the placeholders with the appropriate values for your device:
+
+- **\<PHY\>**: Wireless PHY name (e.g. phy0)
+- **\<INTERFACE\>**: Desired name for the monitor interface (e.g. mon0)
+
+```bash
+iw phy <PHY> interface add <INTERFACE> type monitor
+ip link set <INTERFACE> up
+```
+
+## Run Device/Station
+
+```bash
+python3 -m <src.device|src.station|src.destination>
+```
+
+> [!NOTE]
+> OpenWrt's default administrative shell typically runs as root,
+> so if you are logged in as the root user,
+> you do not need to prefix commands with sudo.
+
+# References
 
 Over-the-air MAC specification:
 - [802.11-2024](https://ieeexplore.ieee.org/document/10979691)
