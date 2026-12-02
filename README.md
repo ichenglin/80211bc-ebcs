@@ -16,8 +16,8 @@
   - [Install Packages](#install-packages)
     - [Option 1: CLI](#option-1-cli)
     - [Option 2: LuCI](#option-2-luci)
-  - [Setup Environment](#setup-environment-1)
   - [Monitor Interface](#monitor-interface)
+  - [Setup Environment](#setup-environment-1)
   - [Run Device/Station/Destination](#run-devicestationdestination-1)
 - [Wireshark Monitoring](#wireshark-monitoring)
 - [References](#references)
@@ -114,13 +114,6 @@ Alternatively, you can install the required packages through the LuCI web interf
 - Update the package lists.
 - Search for and install each of the required packages listed above.
 
-### Setup Environment
-
-Copy and populate the `.env` file with your configuration:
-```bash
-cp .env.example .env
-```
-
 ### Monitor Interface
 
 First, identify the wireless PHY associated with your wireless interface:
@@ -138,6 +131,13 @@ Replace the placeholders with the appropriate values for your device:
 ```bash
 iw phy <PHY> interface add <INTERFACE> type monitor
 ip link set <INTERFACE> up
+```
+
+### Setup Environment
+
+Copy and populate the `.env` file with your configuration:
+```bash
+cp .env.example .env
 ```
 
 ### Run Device/Station/Destination
