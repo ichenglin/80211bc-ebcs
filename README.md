@@ -9,16 +9,16 @@
 
 - [Related Project](#related-project)
 - [Linux Deployment](#linux-deployment)
-  - [Setup Environment](#setup-environment)
   - [Monitor Mode](#monitor-mode)
-  - [Run Device/Station/Destination](#run-devicestationdestination)
+  - [Setup Environment](#setup-environment)
+  - [Run Application](#run-application)
 - [OpenWrt Deployment](#openwrt-deployment)
   - [Install Packages](#install-packages)
     - [Option 1: CLI](#option-1-cli)
     - [Option 2: LuCI](#option-2-luci)
   - [Monitor Interface](#monitor-interface)
   - [Setup Environment](#setup-environment-1)
-  - [Run Device/Station/Destination](#run-devicestationdestination-1)
+  - [Run Application](#run-application-1)
 - [Wireshark Monitoring](#wireshark-monitoring)
 - [References](#references)
 
@@ -29,6 +29,20 @@ An ESP32 implementation based on ESP-IDF is available as a separate repository, 
 Visit [ESP32 802.11bc Implementation](https://github.com/ichenglin/ebcs-esp32).
 
 ## Linux Deployment
+
+### Monitor Mode
+
+Monitor mode disables the association requirement entirely, and allows the wireless interface to listen and inject raw frames directly onto the radio frequency channel. Both device and station interfaces should be configured to monitor mode and the same channel.
+
+Check available wireless interfaces:
+```bash
+sudo bin/intf.sh
+```
+
+Adjust the interface mode and channel:
+```bash
+sudo bin/intf.sh -i <interface> [-m <monitor|managed>] [-c <channel>]
+```
 
 ### Setup Environment
 
@@ -43,21 +57,7 @@ Copy and populate the `.env` file with your configuration:
 cp .env.example .env
 ```
 
-### Monitor Mode
-
-Monitor mode disables the association requirement entirely, and allows the wireless interface to listen and inject raw frames directly onto the radio frequency channel. Both device and station interfaces should be configured to monitor mode and the same channel.
-
-Check available wireless interfaces:
-```bash
-iw dev
-```
-
-Adjust the interface mode and channel:
-```bash
-sudo bin/intf.sh -i <interface> [-m <monitor|managed>] [-c <channel>]
-```
-
-### Run Device/Station/Destination
+### Run Application
 
 ```bash
 sudo .venv/bin/python -m <src.device|src.station|src.destination>
@@ -77,10 +77,10 @@ Install the following packages using either the OpenWrt CLI or the LuCI web inte
 
 The following packages are only required if you want to clone or manage the repository directly on your OpenWrt device using Git.
 
-| Package        | Tested Version |
-|----------------|----------------|
-| git 	         | 2.50.2-r1      |
-| git-http       | 2.50.2-r1      |
+| Package  | Tested Version |
+|----------|----------------|
+| git 	   | 2.50.2-r1      |
+| git-http | 2.50.2-r1      |
 
 > [!TIP]
 > Cloning this repository over HTTPS is the easiest method,
@@ -140,7 +140,7 @@ Copy and populate the `.env` file with your configuration:
 cp .env.example .env
 ```
 
-### Run Device/Station/Destination
+### Run Application
 
 ```bash
 python3 -m <src.device|src.station|src.destination>
