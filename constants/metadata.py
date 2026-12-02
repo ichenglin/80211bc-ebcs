@@ -5,4 +5,5 @@ class MetadataType(IntEnum):
     TX_TIME   = 0x00
     COUNT     = 0x01
     SIGNATURE = 0x02
-    LOCATION  = 0x03
+    RSSI      = 0x03
+    LOCATION  = 0x04

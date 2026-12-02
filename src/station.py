@@ -4,7 +4,7 @@ from collections.abc import Callable
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from scapy.all import IP, TCP, Dot11, Packet, send, sniff
+from scapy.all import IP, TCP, Dot11, Packet, RadioTap, send, sniff
 
 from constants.metadata import MetadataType
 from modules.mac import mac_bc
@@ -30,9 +30,11 @@ def station_sniff(packet: Packet) -> None:
     station_forward(packet)
 
 def station_forward(packet: BcUplink) -> None:
-    location  = os.getenv("STATION_LOCATION")
-    interface = os.getenv("FORWARD_INTERFACE")
-    enabled   = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
+    location     = os.getenv("STATION_LOCATION")
+    interface    = os.getenv("FORWARD_INTERFACE")
+    enabled      = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
+    rssi_present = (packet.haslayer(RadioTap) and hasattr(packet[RadioTap], "dBm_AntSignal"))
+    rssi_value   = (packet[RadioTap].dBm_AntSignal if rssi_present else 0)
     if (not enabled):
         return
     uri = station_uri(packet)
@@ -42,6 +44,7 @@ def station_forward(packet: BcUplink) -> None:
     station_metadata(metadata, MetadataType.TX_TIME,   lambda: packet.frame_tx_time.to_bytes(4, byteorder="big"), packet.frame_tx_time_present)
     station_metadata(metadata, MetadataType.COUNT,     lambda: packet.frame_count  .to_bytes(6, byteorder="big"), packet.frame_count_present)
     station_metadata(metadata, MetadataType.SIGNATURE, lambda: packet.frame_signature,                            True)
+    station_metadata(metadata, MetadataType.RSSI,      lambda: rssi_value          .to_bytes(1, signed=True),     rssi_present)
     station_metadata(metadata, MetadataType.LOCATION,  lambda: location,                                          True)
     packet = (
         IP (dst  =uri[0]) /
