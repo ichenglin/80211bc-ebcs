@@ -11,9 +11,9 @@ An ESP32 implementation based on ESP-IDF is available as a separate repository, 
 
 Visit [ESP32 802.11bc Implementation](https://github.com/ichenglin/ebcs-esp32).
 
-# Linux Deployment
+## Linux Deployment
 
-## Setup Environment
+### Setup Environment
 
 Setup python virtual environment and install dependencies:
 ```bash
@@ -26,7 +26,7 @@ Copy and populate the `.env` file with your configuration:
 cp .env.example .env
 ```
 
-## Monitor Mode
+### Monitor Mode
 
 Monitor mode disables the association requirement entirely, and allows the wireless interface to listen and inject raw frames directly onto the radio frequency channel. Both device and station interfaces should be configured to monitor mode and the same channel.
 
@@ -40,13 +40,13 @@ Adjust the interface mode and channel:
 sudo bin/intf.sh -i <interface> [-m <monitor|managed>] [-c <channel>]
 ```
 
-## Run Device/Station
+### Run Device/Station
 
 ```bash
 sudo .venv/bin/python -m <src.device|src.station|src.destination>
 ```
 
-## Wireshark Monitoring
+### Wireshark Monitoring
 
 Filter packets by action value:
 
@@ -54,9 +54,9 @@ Filter packets by action value:
 wlan.fixed.publicact == <0x33|0x34|0x35>
 ```
 
-# OpenWrt Deployment
+## OpenWrt Deployment
 
-## Install Packages
+### Install Packages
 
 Install the following packages using either the OpenWrt CLI or the LuCI web interface:
 
@@ -68,7 +68,7 @@ Install the following packages using either the OpenWrt CLI or the LuCI web inte
 | git 	         | 2.50.2-r1      |
 | git-http       | 2.50.2-r1      |
 
-### Option 1: CLI
+#### Option 1: CLI
 
 OpenWrt uses [different package managers](https://openwrt.org/docs/guide-user/additional-software/opkg-to-apk-cheatsheet) depending on the version:
 
@@ -87,7 +87,7 @@ opkg update
 opkg install python3 python3-dotenv scapy git git-http
 ```
 
-### Option 2: LuCI
+#### Option 2: LuCI
 
 Alternatively, you can install the required packages through the LuCI web interface:
 
@@ -96,7 +96,7 @@ Alternatively, you can install the required packages through the LuCI web interf
 - Update the package lists.
 - Search for and install each of the required packages listed above.
 
-## Add Monitor Interface
+### Add Monitor Interface
 
 First, identify the wireless PHY associated with your wireless interface:
 
@@ -115,7 +115,7 @@ iw phy <PHY> interface add <INTERFACE> type monitor
 ip link set <INTERFACE> up
 ```
 
-## Run Device/Station
+### Run Device/Station
 
 ```bash
 python3 -m <src.device|src.station|src.destination>
@@ -126,7 +126,7 @@ python3 -m <src.device|src.station|src.destination>
 > so if you are logged in as the root user,
 > you do not need to prefix commands with sudo.
 
-# References
+## References
 
 Over-the-air MAC specification:
 - [802.11-2024](https://ieeexplore.ieee.org/document/10979691)
