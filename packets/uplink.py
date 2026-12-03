@@ -14,7 +14,7 @@ from scapy.all import (
 
 from constants.base import ActionValue
 from constants.field import FieldFormat
-from constants.uplink import FieldPresent, FrameSignatureType
+from constants.uplink import FRAME_SIGNATURE_LENGTHS, FieldPresent, FrameSignatureType
 from packets.base import BcBase
 
 FRAME_SIGNATURE_TYPES = {
@@ -86,14 +86,10 @@ class BcUplink(BcBase):
             lambda packet: packet.frame_count_present == FieldPresent.PRESENT,
         ),
         ConditionalField(
-            FieldLenField("frame_signature_len", None, length_of="frame_signature", fmt=FieldFormat.UINT16),
-            lambda packet: packet.frame_signature_type != FrameSignatureType.HLSA,
-        ),
-        ConditionalField(
             StrLenField(
                 "frame_signature",
                 b"",
-                length_from=lambda packet: packet.frame_signature_len,
+                length_from=lambda packet: FRAME_SIGNATURE_LENGTHS[packet.frame_signature_type],
             ),
             lambda packet: packet.frame_signature_type != FrameSignatureType.HLSA,
         ),

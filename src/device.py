@@ -35,8 +35,7 @@ def device_main() -> None:
             frame_tx_time        =int(time.time()),
             frame_count_present  =FieldPresent.PRESENT,
             frame_count          =1,
-            frame_signature_type =FrameSignatureType.ECDSA_P256,
-            frame_signature      =b"Signature"
+            frame_signature_type =FrameSignatureType.HLSA
         )
     )
     frame.show()
