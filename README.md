@@ -116,21 +116,13 @@ Alternatively, you can install the required packages through the LuCI web interf
 
 ### Monitor Interface
 
-First, identify the wireless PHY associated with your wireless interface:
+Create a persistent monitor-mode interface using the following command:
+
+- **\<band\>**: Wireless band (e.g. 2g, 5g, or 6g)
+- **\<interface\>**: Desired name for the monitor interface (e.g. mon0)
 
 ```bash
-iw dev
-```
-
-Then, create a monitor-mode interface using the following commands.
-Replace the placeholders with the appropriate values for your device:
-
-- **\<PHY\>**: Wireless PHY name (e.g. phy0)
-- **\<INTERFACE\>**: Desired name for the monitor interface (e.g. mon0)
-
-```bash
-iw phy <PHY> interface add <INTERFACE> type monitor
-ip link set <INTERFACE> up
+bin/mon.sh <band> <interface>
 ```
 
 ### Setup Environment
