@@ -1,9 +1,34 @@
 # 802.11bc Uplink Implementation with Location Metadata
 
-![Architecture](/assets/architecture-dark.png#gh-dark-mode-only)
-![Architecture](/assets/architecture-light.png#gh-light-mode-only)
+Traditional device geolocation approaches rely on scanning for nearby APs
+and using the collected Wi-Fi information with geolocation APIs to estimate the device's location.
+More recently, [802.11bc Enhanced Broadcast Services](https://ieeexplore.ieee.org/document/10456575)
+provides an alternative by allowing the AP to associate location metadata
+with a received uplink frame before forwarding the payload to its destination.
 
-*Adapted from "Associating Devices with Access Points Using Credentials," [WO/2022/232740](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2022232740), published November 3, 2022, with modifications to reflect the architecture of the project.*
+![Architecture](/assets/architecture-light.png#gh-light-mode-only)
+![Architecture](/assets/architecture-dark.png#gh-dark-mode-only)
+
+> *Adapted from "Associating Devices with Access Points Using Credentials,"
+> [WO/2022/232740](https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2022232740),
+> published November 3, 2022, with modifications to reflect the architecture of the project.*
+
+While these approaches provide ways to incorporate location information into wireless communications,
+they may require devices to perform power-consuming Wi-Fi scans or rely on the availability of geographic coordinates for individual APs,
+which may not always be practical.
+
+To address these limitations, we explored an alternative approach using [802.11bc EBCS](https://ieeexplore.ieee.org/document/10456575).
+Rather than embedding geographic coordinates, each AP embedded its BSSID and the RSSI measured upon receiving an uplink frame.
+The destination then combined measurements from multiple APs with the device identifier to estimate the device's location using a geolocation service.
+
+![Geolocation](/assets/geolocation-light.svg#gh-light-mode-only)
+![Geolocation](/assets/geolocation-dark.svg#gh-dark-mode-only)
+
+This approach offers several potential advantages:
+
+- **Lower Power Consumption:** Eliminates the need for device-side Wi-Fi scanning.
+- **Broad compatibility:** Requires no additional geolocation capabilities on APs.
+- **Improved privacy:** Each AP reports only its own observations, while geolocation is performed at the destination.
 
 ## Table of Contents
 
