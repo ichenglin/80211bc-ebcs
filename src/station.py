@@ -13,6 +13,7 @@ from modules.report import (
     report_station_listen,
     report_station_sniff,
 )
+from modules.timer import Timer
 from packets.metadata import UplinkMetadata
 from packets.record import UplinkRecord
 from packets.uplink import BcUplink
@@ -30,10 +31,12 @@ def station_main() -> None:
     sniff(iface=station_interface, prn=station_sniff, store=0)
 
 def station_sniff(packet: Packet) -> None:
-    if (not station_bc(packet)):
-        return
-    report_station_sniff(packet)
-    station_forward(packet)
+    with Timer("Packet Processing"):
+        if (not station_bc(packet)):
+            return
+        report_station_sniff(packet)
+        station_forward(packet)
+    Timer.report()
 
 def station_forward(packet: BcUplink) -> None:
     rssi_present = (packet.haslayer(RadioTap) and hasattr(packet[RadioTap], "dBm_AntSignal"))

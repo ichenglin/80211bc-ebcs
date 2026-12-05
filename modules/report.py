@@ -71,14 +71,14 @@ def report_timer(stats: defaultdict[str, TimerStat]) -> None:
         total     = (stat.total / 1_000_000)
         frequency = (stat.count / (stat.age() / 1_000_000_000))
         average   = (total      / stat.count)
-        report_line("Type",      name,                  True, depth=1)
+        report_line(name,        None,                  True, depth=1)
         report_line("Runs",      stat.count,            True, depth=2)
         report_line("Total",     f"{total:.3f} ms",     True, depth=2)
         report_line("Frequency", f"{frequency:.3f} Hz", True, depth=2)
         report_line("Average",   f"{average:.3f} ms",   True, depth=2)
 
-def report_line(name: str, value: str, condition: bool, depth: int = 1) -> None:
+def report_line(name: str, value: (str | None), condition: bool, depth: int = 1) -> None:
     if (not condition):
         return
     offset = 4 * depth
-    print(f"{' ' * offset}- {name:<{25 - offset}}: {value}")
+    print(f"{' ' * offset}- {name:<{25 - offset}}{f": {value}" if value else ""}")
