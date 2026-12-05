@@ -68,13 +68,14 @@ def report_destination_sniff(packet: UplinkRecord) -> None:
 def report_timer(stats: defaultdict[str, TimerStat]) -> None:
     print("\n[!] Timer Report")
     for name, stat in stats.items():
-        count   = stat.count
-        total   = stat.total
-        average = ((total / count) if count else 0)
-        report_line("Type",    name,                True, depth=1)
-        report_line("Runs",    count,               True, depth=2)
-        report_line("Total",   f"{total:.3f} ms",   True, depth=2)
-        report_line("Average", f"{average:.3f} ms", True, depth=2)
+        total     = (stat.total / 1_000_000)
+        frequency = (stat.count / (stat.age() / 1_000_000_000))
+        average   = (total      / stat.count)
+        report_line("Type",      name,                  True, depth=1)
+        report_line("Runs",      stat.count,            True, depth=2)
+        report_line("Total",     f"{total:.3f} ms",     True, depth=2)
+        report_line("Frequency", f"{frequency:.3f} Hz", True, depth=2)
+        report_line("Average",   f"{average:.3f} ms",   True, depth=2)
 
 def report_line(name: str, value: str, condition: bool, depth: int = 1) -> None:
     if (not condition):

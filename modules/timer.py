@@ -8,21 +8,20 @@ from objects.tstat import TimerStat
 
 
 class Timer:
-    timer_stats: ClassVar[defaultdict[str, TimerStat]] = defaultdict(lambda: TimerStat(total=0.0, count=0))
+    timer_stats: ClassVar[defaultdict[str, TimerStat]] = defaultdict(lambda: TimerStat())
     timer_lock:  ClassVar[threading.Lock]              = threading.Lock()
 
     def __init__(self, name="Timer"):
         self.name = name
 
     def __enter__(self):
-        self.start = time.perf_counter()
+        self.start = time.perf_counter_ns()
         return self
 
     def __exit__(self, *args):
-        self.elapsed = (time.perf_counter() - self.start) * 1000
+        elapsed = (time.perf_counter_ns() - self.start)
         with Timer.timer_lock:
-            Timer.timer_stats[self.name].total += self.elapsed
-            Timer.timer_stats[self.name].count += 1
+            Timer.timer_stats[self.name].add(elapsed)
 
     @classmethod
     def report(cls, clear: bool = False) -> None:
