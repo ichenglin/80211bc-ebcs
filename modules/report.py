@@ -1,8 +1,10 @@
+from collections import defaultdict
 
 from scapy.all import IP, TCP, Dot11
 
 from constants.base import ActionValue
 from constants.metadata import MetadataType
+from objects.tstat import TimerStat
 from packets.base import BcBase
 from packets.record import UplinkRecord
 from packets.uplink import BcUplink
@@ -62,6 +64,17 @@ def report_destination_sniff(packet: UplinkRecord) -> None:
             True,
             depth=2
         )
+
+def report_timer(stats: defaultdict[str, TimerStat]) -> None:
+    print("\n[!] Timer Report")
+    for name, stat in stats.items():
+        count   = stat.count
+        total   = stat.total
+        average = ((total / count) if count else 0)
+        report_line("Type",    name,                True, depth=1)
+        report_line("Runs",    count,               True, depth=2)
+        report_line("Total",   f"{total:.3f} ms",   True, depth=2)
+        report_line("Average", f"{average:.3f} ms", True, depth=2)
 
 def report_line(name: str, value: str, condition: bool, depth: int = 1) -> None:
     if (not condition):
