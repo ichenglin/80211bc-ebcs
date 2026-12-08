@@ -10,7 +10,7 @@ from packets.record import UplinkRecord
 from packets.uplink import BcUplink
 
 
-def report_station_listen() -> None:
+def report_ap_listen() -> None:
     print("[*] Listening for EBCS Uplink Frames...")
 
 def report_destination_listen(interface: str) -> None:
@@ -18,7 +18,7 @@ def report_destination_listen(interface: str) -> None:
     if (interface == "lo"):
         print(f"{' ' * 4}NOTE: Listening on loopback interface may result in duplicate packet captures")
 
-def report_station_sniff(packet: BcUplink) -> None:
+def report_ap_sniff(packet: BcUplink) -> None:
     dot11  = packet[Dot11]
     base   = packet[BcBase]
     uplink = packet[BcUplink]
@@ -33,7 +33,7 @@ def report_station_sniff(packet: BcUplink) -> None:
     report_line("Frame Signature Type", uplink.frame_signature_type, uplink.frame_signature_type)
     report_line("Frame Signature",      uplink.frame_signature,      uplink.frame_signature_type)
 
-def report_station_forward(packet: UplinkRecord) -> None:
+def report_ap_forward(packet: UplinkRecord) -> None:
     ip     = packet[IP]
     tcp    = packet[TCP]
     record = packet[UplinkRecord]

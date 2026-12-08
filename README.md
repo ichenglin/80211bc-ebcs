@@ -57,7 +57,7 @@ Visit [ESP32 802.11bc Implementation](https://github.com/ichenglin/ebcs-esp32).
 
 ### Monitor Mode
 
-Monitor mode disables the association requirement entirely, and allows the wireless interface to listen and inject raw frames directly onto the radio frequency channel. Both device and station interfaces should be configured to monitor mode and the same channel.
+Monitor mode disables the association requirement entirely, and allows the wireless interface to listen and inject raw frames directly onto the radio frequency channel. Both device and AP interfaces should be configured to monitor mode and the same channel.
 
 Check available wireless interfaces:
 ```bash
@@ -85,7 +85,7 @@ cp .env.example .env
 ### Run Application
 
 ```bash
-sudo .venv/bin/python -m <src.device|src.station|src.destination>
+sudo .venv/bin/python -m <src.device|src.ap|src.destination>
 ```
 
 ## OpenWrt Deployment
@@ -160,7 +160,7 @@ cp .env.example .env
 ### Run Application
 
 ```bash
-python3 -m <src.device|src.station|src.destination>
+python3 -m <src.device|src.ap|src.destination>
 ```
 
 > [!NOTE]
