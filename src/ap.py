@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from scapy.all import IP, TCP, Dot11, Packet, RadioTap, send, sniff
 
 from constants.metadata import MetadataType
+from fields.metadata import UplinkMetadata
 from modules.mac import mac_bc
 from modules.report import (
     report_ap_forward,
@@ -14,7 +15,6 @@ from modules.report import (
     report_ap_sniff,
 )
 from modules.timer import Timer
-from packets.metadata import UplinkMetadata
 from packets.record import UplinkRecord
 from packets.uplink import BcUplink
 

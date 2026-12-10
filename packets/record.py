@@ -4,7 +4,7 @@ from scapy.all import TCP, FieldLenField, Packet, StrLenField, bind_layers
 from scapy.fields import PacketListField
 
 from constants.field import FieldFormat
-from packets.metadata import UplinkMetadata
+from fields.metadata import UplinkMetadata
 
 
 class UplinkRecord(Packet):
