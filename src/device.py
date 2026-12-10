@@ -14,11 +14,12 @@ from packets.uplink import BcUplink
 
 load_dotenv()
 
+interface = os.getenv("DEVICE_INTERFACE")
+mac       = os.getenv("DEVICE_MAC")
+stream    = os.getenv("DEVICE_STREAM")
+
 def device_main() -> None:
-    interface = os.getenv("DEVICE_INTERFACE")
-    mac       = os.getenv("DEVICE_MAC")
-    stream    = os.getenv("DEVICE_STREAM")
-    frame     = (
+    frame = (
         RadioTap() /
         Dot11(
             type   =Dot11Type.MANAGEMENT,

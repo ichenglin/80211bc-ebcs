@@ -4,15 +4,16 @@ from dotenv import load_dotenv
 from scapy.all import IP, TCP, sniff
 from scapy.packet import Packet
 
-from modules.report import report_destination_listen, report_destination_sniff
+from modules.report import report_destination_listen, report_record
 from packets.record import UplinkRecord
 
 load_dotenv()
 
+interface = os.getenv("DESTINATION_INTERFACE")
+ip        = os.getenv("DESTINATION_IP")
+port      = int(os.getenv("DESTINATION_PORT"))
+
 def destination_main() -> None:
-    interface = os.getenv("DESTINATION_INTERFACE")
-    ip        = os.getenv("DESTINATION_IP")
-    port      = int(os.getenv("DESTINATION_PORT"))
     report_destination_listen(interface)
     sniff(
         iface  =interface,
@@ -26,7 +27,7 @@ def destination_main() -> None:
 
 def destination_sniff(packet: Packet) -> None:
     if packet.haslayer(UplinkRecord):
-        report_destination_sniff(packet)
+        report_record(packet, "Captured")
 
 if __name__ == "__main__":
     destination_main()

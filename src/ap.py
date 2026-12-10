@@ -10,9 +10,9 @@ from constants.metadata import MetadataType
 from fields.metadata import UplinkMetadata
 from modules.mac import mac_bc
 from modules.report import (
-    report_ap_forward,
     report_ap_listen,
-    report_ap_sniff,
+    report_record,
+    report_uplink,
 )
 from modules.timer import Timer
 from packets.record import UplinkRecord
@@ -20,9 +20,9 @@ from packets.uplink import BcUplink
 
 load_dotenv()
 
-ap_interface = os.getenv("AP_INTERFACE")
-ap_location  = os.getenv("AP_LOCATION")
-ap_streams   = os.getenv("AP_STREAM").split(",")
+ap_interface      = os.getenv("AP_INTERFACE")
+ap_location       = os.getenv("AP_LOCATION")
+ap_streams        = os.getenv("AP_STREAM").split(",")
 forward_interface = os.getenv("FORWARD_INTERFACE")
 forward_enabled   = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
 
@@ -34,7 +34,7 @@ def ap_sniff(packet: Packet) -> None:
     with Timer("Packet Processing"):
         if (not ap_bc(packet)):
             return
-        report_ap_sniff(packet)
+        report_uplink(packet)
         ap_forward(packet)
     Timer.report()
 
@@ -51,7 +51,7 @@ def ap_forward(packet: BcUplink) -> None:
     ap_metadata(metadata, MetadataType.COUNT,     lambda: packet.frame_count  .to_bytes(6, byteorder="big"), packet.frame_count_present)
     ap_metadata(metadata, MetadataType.SIGNATURE, lambda: packet.frame_signature,                            True)
     ap_metadata(metadata, MetadataType.RSSI,      lambda: rssi_value          .to_bytes(1, signed=True),     rssi_present)
-    ap_metadata(metadata, MetadataType.LOCATION,  lambda: ap_location,                                  True)
+    ap_metadata(metadata, MetadataType.LOCATION,  lambda: ap_location,                                       True)
     packet = (
         IP (dst  =uri[0]) /
         TCP(dport=uri[1], flags="PA") /
@@ -60,7 +60,7 @@ def ap_forward(packet: BcUplink) -> None:
             hlp_payload  =packet.hlp_payload
         )
     )
-    report_ap_forward(packet)
+    report_record(packet, "Forwarded")
     send(packet, iface=forward_interface, verbose=False)
 
 def ap_bc(packet: Packet) -> bool:
