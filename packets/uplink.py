@@ -1,21 +1,22 @@
 from typing import ClassVar
 
-from scapy.all import (
+from scapy.all import Packet, bind_layers
+from scapy.fields import (
     BitEnumField,
     BitField,
     ConditionalField,
     Field,
     FieldLenField,
     IntField,
-    Packet,
+    PacketLenField,
     StrLenField,
-    bind_layers,
 )
 
 from constants.base import ActionValue
 from constants.field import FieldFormat
 from constants.uplink import FRAME_SIGNATURE_LENGTHS, FieldPresent, FrameSignatureType
 from packets.base import BcBase
+from packets.hlp import HlpPayload
 
 FRAME_SIGNATURE_TYPES = {
     signature_type.value: signature_type.name
@@ -62,8 +63,8 @@ class BcUplink(BcBase):
         FieldLenField("uri_len", None, length_of="uri", fmt=FieldFormat.UINT8),
         StrLenField  ("uri",     b"",  length_from=lambda packet: packet.uri_len),
         
-        FieldLenField("payload_len", None, length_of="hlp_payload", fmt=FieldFormat.UINT16),
-        StrLenField  ("hlp_payload", b"",  length_from=lambda packet: packet.payload_len),
+        FieldLenField ("payload_len", None, length_of="hlp_payload", fmt=FieldFormat.UINT16),
+        PacketLenField("hlp_payload", None, HlpPayload, length_from=lambda packet: packet.payload_len),
 
         ConditionalField(
             FieldLenField("sta_certificate_len", None, length_of="sta_certificate", fmt=FieldFormat.UINT16),
@@ -94,5 +95,11 @@ class BcUplink(BcBase):
             lambda packet: packet.frame_signature_type != FrameSignatureType.HLSA,
         ),
     ]
+
+    def add_payload(self, payload: Packet) -> None:
+        if isinstance(payload, HlpPayload):
+            self.hlp_payload = payload
+            return
+        super().add_payload(payload)
 
 bind_layers(BcBase, BcUplink, action=ActionValue.EBCS_UPLINK)

@@ -1,0 +1,13 @@
+from typing import ClassVar
+
+from scapy.all import Packet
+from scapy.fields import MACField, SignedByteField
+
+
+class HlpStation(Packet):
+    name = "HLP Payload Station"
+
+    fields_desc: ClassVar[list] = [
+        MACField       ("bssid", "00:00:00:00:00:00"),
+        SignedByteField("rssi",  None),
+    ]

@@ -6,6 +6,7 @@ from constants.base import ActionValue
 from constants.metadata import MetadataType
 from objects.tstat import TimerStat
 from packets.base import BcBase
+from packets.hlp import HlpPayload
 from packets.record import UplinkRecord
 from packets.uplink import BcUplink
 
@@ -22,11 +23,14 @@ def report_ap_sniff(packet: BcUplink) -> None:
     dot11  = packet[Dot11]
     base   = packet[BcBase]
     uplink = packet[BcUplink]
+    hlp    = uplink.hlp_payload
     print("\n[+] Captured Uplink Packet")
     report_line("MAC",                  dot11.addr2,                                 True)
     report_line("Action",               f"{ActionValue(base.action).name}",          True)
     report_line("URI",                  uplink.uri.decode("utf-8", errors="ignore"), True)
-    report_line("Payload",              uplink.hlp_payload,                          True)
+    report_line("Payload",              None,                                        True)
+    report_line("Identifier",           hlp.identifier,                              True, depth=2)
+    report_line("Station Count",        hlp.station_len,                             True, depth=2)
     report_line("STA Certificate",      uplink.sta_certificate,      uplink.sta_certificate_present)
     report_line("Frame Tx Time",        uplink.frame_tx_time,        uplink.frame_tx_time_present)
     report_line("Frame Count",          uplink.frame_count,          uplink.frame_count_present)
@@ -81,4 +85,4 @@ def report_line(name: str, value: (str | None), condition: bool, depth: int = 1)
     if (not condition):
         return
     offset = 4 * depth
-    print(f"{' ' * offset}- {name:<{25 - offset}}{f": {value}" if value else ""}")
+    print(f"{' ' * offset}- {name:<{25 - offset}}{f": {value}" if (value is not None) else ""}")
