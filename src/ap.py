@@ -4,11 +4,13 @@ from collections.abc import Callable
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from scapy.layers.dot11 import Dot11, RadioTap
+from scapy.layers.dot11 import Dot11, Dot11Action, RadioTap
 from scapy.layers.inet import IP, TCP
 from scapy.packet import Packet
 from scapy.sendrecv import send, sniff
 
+from constants.dot11 import ActionCategory, Dot11Type, ManagementSubtype
+from constants.mac import MAC_BC_FILTER
 from constants.metadata import MetadataType
 from fields.metadata import UplinkMetadata
 from modules.mac import mac_bc
@@ -30,7 +32,7 @@ forward_enabled   = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
 
 def ap_main() -> None:
     report_ap_listen()
-    sniff(iface=ap_interface, prn=ap_sniff, store=0)
+    sniff(iface=ap_interface, filter=MAC_BC_FILTER, prn=ap_sniff, store=0)
 
 def ap_sniff(packet: Packet) -> None:
     with Timer("Packet Processing"):
@@ -65,16 +67,32 @@ def ap_forward(packet: BcUplink) -> None:
     send(packet, iface=forward_interface, verbose=False)
 
 def ap_bc(packet: Packet) -> bool:
-    if (not packet.haslayer(Dot11)):
+    # dot11 header
+    dot11 = packet.getlayer(Dot11)
+    if (
+        (dot11         is None)                 or
+        (dot11.type    != Dot11Type.MANAGEMENT) or
+        (dot11.subtype != ManagementSubtype.ACTION)
+    ):
         return False
-    addr3 = packet[Dot11].addr3
-    if (not addr3):
+    # dot11 action header
+    action = packet.getlayer(Dot11Action)
+    if (
+        (action          is None) or
+        (action.category != ActionCategory.PUBLIC)
+    ):
         return False
-    if (not mac_bc(addr3)):
+    # BcUplink header
+    ebcs = packet.getlayer(BcUplink)
+    if (ebcs is None):
         return False
-    if (not packet.haslayer(BcUplink)):
-        return False
-    return (addr3[9:] in ap_streams)
+    # addr3
+    addr3 = dot11.addr3
+    return (
+        (addr3 is not None) and
+        (mac_bc(addr3))     and
+        (addr3[9:] in ap_streams)
+    )
 
 def ap_uri(packet: BcUplink) -> tuple[str, int] | None:
     url  = urlparse(f"//{packet.uri.decode('utf-8', errors='ignore')}")
