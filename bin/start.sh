@@ -2,7 +2,7 @@
 
 # monitor interface name
 MON_IF="mon0"
-MON_RADIOS="0"
+MON_RADIOS="all"
 
 # wait for radio0's ap interface to come up (up to 30s)
 i=0
