@@ -1,7 +1,7 @@
 from typing import ClassVar
 
-from scapy.all import FieldLenField, Packet, PacketListField
-from scapy.fields import MACField
+from scapy.fields import FieldLenField, MACField, PacketListField
+from scapy.packet import Packet
 
 from constants.field import FieldFormat
 from fields.station import UplinkStation

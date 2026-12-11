@@ -1,7 +1,7 @@
 from typing import ClassVar
 
-from scapy.all import Packet
 from scapy.fields import MACField, SignedByteField
+from scapy.packet import Packet
 
 
 class UplinkStation(Packet):

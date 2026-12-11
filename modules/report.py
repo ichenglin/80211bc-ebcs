@@ -1,6 +1,7 @@
 from collections import defaultdict
 
-from scapy.all import IP, TCP, Dot11
+from scapy.layers.dot11 import Dot11
+from scapy.layers.inet import IP, TCP
 
 from constants.base import ActionValue
 from constants.metadata import MetadataType

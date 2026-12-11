@@ -1,7 +1,8 @@
 from typing import ClassVar
 
-from scapy.all import Dot11Action, Packet, XByteField
-from scapy.packet import bind_layers
+from scapy.fields import XByteField
+from scapy.layers.dot11 import Dot11Action
+from scapy.packet import Packet, bind_layers
 
 from constants.dot11 import ActionCategory
 

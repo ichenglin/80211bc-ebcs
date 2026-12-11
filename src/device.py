@@ -2,7 +2,8 @@ import os
 import time
 
 from dotenv import load_dotenv
-from scapy.all import Dot11, Dot11Action, RadioTap, sendp
+from scapy.layers.dot11 import Dot11, Dot11Action, RadioTap
+from scapy.sendrecv import sendp
 
 from constants.base import ActionValue
 from constants.dot11 import ActionCategory, Dot11Type, ManagementSubtype

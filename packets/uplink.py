@@ -1,6 +1,5 @@
 from typing import ClassVar
 
-from scapy.all import Packet, bind_layers
 from scapy.fields import (
     BitEnumField,
     BitField,
@@ -11,6 +10,7 @@ from scapy.fields import (
     PacketLenField,
     StrLenField,
 )
+from scapy.packet import Packet, bind_layers
 
 from constants.base import ActionValue
 from constants.field import FieldFormat

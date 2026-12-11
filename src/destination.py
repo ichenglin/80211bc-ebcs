@@ -1,8 +1,9 @@
 import os
 
 from dotenv import load_dotenv
-from scapy.all import IP, TCP, sniff
+from scapy.layers.inet import IP, TCP
 from scapy.packet import Packet
+from scapy.sendrecv import sniff
 
 from modules.report import report_destination_listen, report_record
 from packets.record import UplinkRecord

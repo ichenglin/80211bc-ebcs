@@ -4,7 +4,10 @@ from collections.abc import Callable
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from scapy.all import IP, TCP, Dot11, Packet, RadioTap, send, sniff
+from scapy.layers.dot11 import Dot11, RadioTap
+from scapy.layers.inet import IP, TCP
+from scapy.packet import Packet
+from scapy.sendrecv import send, sniff
 
 from constants.metadata import MetadataType
 from fields.metadata import UplinkMetadata

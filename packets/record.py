@@ -1,7 +1,8 @@
 from typing import ClassVar
 
-from scapy.all import TCP, FieldLenField, Packet, bind_layers
-from scapy.fields import PacketLenField, PacketListField
+from scapy.fields import FieldLenField, PacketLenField, PacketListField
+from scapy.layers.inet import TCP
+from scapy.packet import Packet, bind_layers
 
 from constants.field import FieldFormat
 from fields.metadata import UplinkMetadata
