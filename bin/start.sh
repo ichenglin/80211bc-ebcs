@@ -2,6 +2,7 @@
 
 # monitor interface name
 MON_IF="mon0"
+MON_RADIOS="0"
 
 # wait for radio0's ap interface to come up (up to 30s)
 i=0
@@ -21,7 +22,7 @@ ip link show "$AP_IF" >/dev/null 2>&1 || exit 0
 
 # create the monitor interface if it does not already exist
 if ! ip link show "$MON_IF" >/dev/null 2>&1; then
-    iw phy phy0 interface add "$MON_IF" type monitor
+    iw phy phy0 interface add "$MON_IF" type monitor radios "$MON_RADIOS"
 fi
 
 ip link set "$MON_IF" up
