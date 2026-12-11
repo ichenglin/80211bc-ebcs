@@ -4,7 +4,7 @@ from scapy.all import Packet
 from scapy.fields import MACField, SignedByteField
 
 
-class HlpStation(Packet):
+class UplinkStation(Packet):
     name = "HLP Payload Station"
 
     fields_desc: ClassVar[list] = [

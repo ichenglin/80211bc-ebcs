@@ -6,7 +6,7 @@ from constants.base import ActionValue
 from constants.metadata import MetadataType
 from objects.tstat import TimerStat
 from packets.base import BcBase
-from packets.hlp import HlpPayload
+from packets.payload import BcPayload
 from packets.record import UplinkRecord
 from packets.uplink import BcUplink
 
@@ -63,7 +63,7 @@ def report_timer(stats: defaultdict[str, TimerStat]) -> None:
         report_line("Frequency", f"{frequency:.3f} Hz", True, depth=2)
         report_line("Average",   f"{average:.3f} ms",   True, depth=2)
 
-def report_payload(hlp: HlpPayload, stations: bool = False) -> None:
+def report_payload(hlp: BcPayload, stations: bool = False) -> None:
     # payload summary
     report_line("Payload",       None,            True)
     report_line("Identifier",    hlp.identifier,  True, depth=2)

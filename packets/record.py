@@ -5,7 +5,7 @@ from scapy.fields import PacketLenField, PacketListField
 
 from constants.field import FieldFormat
 from fields.metadata import UplinkMetadata
-from packets.hlp import HlpPayload
+from packets.payload import BcPayload
 
 
 class UplinkRecord(Packet):
@@ -14,7 +14,7 @@ class UplinkRecord(Packet):
         FieldLenField  ("metadata_count", None, count_of="metadata_list", fmt=FieldFormat.UINT8),
         PacketListField("metadata_list",  [],   UplinkMetadata, count_from=lambda packet: packet.metadata_count),
         FieldLenField  ("payload_len",    None, length_of="hlp_payload", fmt=FieldFormat.UINT16),
-        PacketLenField ("hlp_payload",    None, HlpPayload, length_from=lambda packet: packet.payload_len),
+        PacketLenField ("hlp_payload",    None, BcPayload, length_from=lambda packet: packet.payload_len),
     ]
 
 bind_layers(TCP, UplinkRecord)

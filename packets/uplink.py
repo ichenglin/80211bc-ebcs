@@ -16,7 +16,7 @@ from constants.base import ActionValue
 from constants.field import FieldFormat
 from constants.uplink import FRAME_SIGNATURE_LENGTHS, FieldPresent, FrameSignatureType
 from packets.base import BcBase
-from packets.hlp import HlpPayload
+from packets.payload import BcPayload
 
 FRAME_SIGNATURE_TYPES = {
     signature_type.value: signature_type.name
@@ -64,7 +64,7 @@ class BcUplink(BcBase):
         StrLenField  ("uri",     b"",  length_from=lambda packet: packet.uri_len),
         
         FieldLenField ("payload_len", None, length_of="hlp_payload", fmt=FieldFormat.UINT16),
-        PacketLenField("hlp_payload", None, HlpPayload, length_from=lambda packet: packet.payload_len),
+        PacketLenField("hlp_payload", None, BcPayload, length_from=lambda packet: packet.payload_len),
 
         ConditionalField(
             FieldLenField("sta_certificate_len", None, length_of="sta_certificate", fmt=FieldFormat.UINT16),
@@ -97,7 +97,7 @@ class BcUplink(BcBase):
     ]
 
     def add_payload(self, payload: Packet) -> None:
-        if isinstance(payload, HlpPayload):
+        if isinstance(payload, BcPayload):
             self.hlp_payload = payload
             return
         super().add_payload(payload)

@@ -8,8 +8,9 @@ from constants.base import ActionValue
 from constants.dot11 import ActionCategory, Dot11Type, ManagementSubtype
 from constants.mac import MAC_BC_HEADER, MAC_BROADCAST
 from constants.uplink import FieldPresent, FrameSignatureType
+from fields.station import UplinkStation
 from packets.base import BcBase
-from packets.hlp import HlpPayload
+from packets.payload import BcPayload
 from packets.uplink import BcUplink
 
 load_dotenv()
@@ -38,9 +39,14 @@ def device_main() -> None:
             frame_count          =1,
             frame_signature_type =FrameSignatureType.HLSA
         ) /
-        HlpPayload(
+        BcPayload(
             identifier=mac,
-            stations=[]
+            stations=[
+                UplinkStation(
+                    bssid="11:22:33:44:55:66",
+                    rssi=-50
+                )
+            ]
         )
     )
     frame.show2()
