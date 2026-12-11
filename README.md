@@ -42,6 +42,8 @@ This approach offers several potential advantages:
     - [Option 1: CLI](#option-1-cli)
     - [Option 2: LuCI](#option-2-luci)
   - [Monitor Interface](#monitor-interface)
+    - [Option 1: Local Startup (Recommended)](#option-1-local-startup-recommended)
+    - [Option 2: Unified Configuration Interface](#option-2-unified-configuration-interface)
   - [Setup Environment](#setup-environment-1)
   - [Run Application](#run-application-1)
 - [Wireshark Monitoring](#wireshark-monitoring)
@@ -99,6 +101,7 @@ Install the following packages using either the OpenWrt CLI or the LuCI web inte
 | python3        | 3.13.18-r1     |
 | python3-dotenv | 1.0.1-r1       |
 | scapy          | 2.6.1-r1       |
+| libpcap1       | 1.10.7-r1      |
 
 The following packages are only required if you want to clone or manage the repository directly on your OpenWrt device using Git.
 
@@ -141,6 +144,28 @@ Alternatively, you can install the required packages through the LuCI web interf
 
 ### Monitor Interface
 
+The monitor interface can be configured in two ways.
+The first uses local startup to execute a script that creates the monitor interface automatically at boot.
+The second uses the Unified Configuration Interface (UCI) to create a wireless interface configuration
+that survives reboots and only needs to be set up once.
+
+**The local startup approach is preferred to avoid wireless scanning issues in LuCI.**
+
+#### Option 1: Local Startup (Recommended)
+
+To start the monitor interface automatically at boot,
+add the following command to `/etc/rc.local`, before the final `exit 0`:
+
+- **\<repository\>**: Path to the cloned project directory
+
+```bash
+<repository>/bin/start.sh >/dev/null 2>&1 &
+```
+
+After adding the command, either execute the script manually or reboot the router for the changes to take effect.
+
+#### Option 2: Unified Configuration Interface
+
 Create a persistent monitor-mode interface using the following command:
 
 - **\<band\>**: Wireless band (e.g. 2g, 5g, or 6g)
@@ -149,6 +174,16 @@ Create a persistent monitor-mode interface using the following command:
 ```bash
 bin/mon.sh <band> <interface>
 ```
+
+> [!CAUTION]
+> When using Unified Configuration Interface (UCI), OpenWrt create the monitor interface early during startup.
+> As a result, the interface receives a lower network interface index (`ifindex`) than the other interfaces.
+> This ordering can interfere with LuCI's wireless scanning process,
+> causing it to select the wrong wireless interface when initiating a scan.
+>
+> To avoid this issue, use the [local startup](#option-1-local-startup-recommended) approach instead.
+> It allows the monitor interface to be created after the other wireless interfaces have initialized,
+> giving it a higher `ifindex` and avoiding the scanning issue observed with the UCI approach.
 
 ### Setup Environment
 
