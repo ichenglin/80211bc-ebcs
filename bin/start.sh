@@ -8,7 +8,7 @@ i=0
 AP_IF=""
 while [ "$i" -lt 30 ]; do
     AP_IF=$(ubus call network.wireless status 2>/dev/null | jsonfilter -e '@.radio0.interfaces[@.config.mode="ap"].ifname' | head -n 1)
-    if [ -n "$AP_IF" ] && [ "$(cat /sys/class/net/"$AP_IF"/operstate 2>/dev/null)" = "up" ]; then
+    if [ -n "$AP_IF" ] && ip link show "$AP_IF" >/dev/null 2>&1; then
         break
     fi
     sleep 1
@@ -17,7 +17,7 @@ done
 
 # exit if no ap interface is up
 [ -n "$AP_IF" ] || exit 0
-[ "$(cat /sys/class/net/"$AP_IF"/operstate 2>/dev/null)" = "up" ] || exit 0
+ip link show "$AP_IF" >/dev/null 2>&1 || exit 0
 
 # create the monitor interface if it does not already exist
 if ! ip link show "$MON_IF" >/dev/null 2>&1; then
