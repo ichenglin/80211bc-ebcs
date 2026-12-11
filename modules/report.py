@@ -41,7 +41,7 @@ def report_record(packet: UplinkRecord, action: str) -> None:
     print(f"\n[+] {action} Uplink Record")
     report_line("IP",       ip.dst,    True)
     report_line("Port",     tcp.dport, True)
-    report_payload(record.hlp_payload)
+    report_payload(record.hlp_payload, stations=True)
     report_line("Metadata", None,      True)
     for metadata in record.metadata_list:
         report_line(
@@ -63,10 +63,17 @@ def report_timer(stats: defaultdict[str, TimerStat]) -> None:
         report_line("Frequency", f"{frequency:.3f} Hz", True, depth=2)
         report_line("Average",   f"{average:.3f} ms",   True, depth=2)
 
-def report_payload(hlp: HlpPayload) -> None:
+def report_payload(hlp: HlpPayload, stations: bool = False) -> None:
+    # payload summary
     report_line("Payload",       None,            True)
     report_line("Identifier",    hlp.identifier,  True, depth=2)
     report_line("Station Count", hlp.station_len, True, depth=2)
+    # station details
+    if (not stations):
+        return
+    report_line("Stations", None, True)
+    for station in hlp.stations:
+        report_line(station.bssid, station.rssi, True, depth=2)
 
 def report_line(name: str, value: (str | None), condition: bool, depth: int = 1) -> None:
     if (not condition):

@@ -11,3 +11,6 @@ class HlpStation(Packet):
         MACField       ("bssid", "00:00:00:00:00:00"),
         SignedByteField("rssi",  None),
     ]
+
+    def extract_padding(self, s):
+        return b"", s
