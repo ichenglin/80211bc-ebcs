@@ -73,7 +73,7 @@ def report_payload(hlp: HlpPayload, stations: bool = False) -> None:
         return
     report_line("Stations", None, True)
     for station in hlp.stations:
-        report_line(station.bssid, station.rssi, True, depth=2)
+        report_line(station.bssid, f"{station.rssi} dBm", True, depth=2)
 
 def report_line(name: str, value: (str | None), condition: bool, depth: int = 1) -> None:
     if (not condition):

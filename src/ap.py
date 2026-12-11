@@ -21,7 +21,6 @@ from packets.uplink import BcUplink
 load_dotenv()
 
 ap_interface      = os.getenv("AP_INTERFACE")
-ap_location       = os.getenv("AP_LOCATION")
 ap_streams        = os.getenv("AP_STREAM").split(",")
 forward_interface = os.getenv("FORWARD_INTERFACE")
 forward_enabled   = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
@@ -51,7 +50,6 @@ def ap_forward(packet: BcUplink) -> None:
     ap_metadata(metadata, MetadataType.COUNT,     lambda: packet.frame_count  .to_bytes(6, byteorder="big"), packet.frame_count_present)
     ap_metadata(metadata, MetadataType.SIGNATURE, lambda: packet.frame_signature,                            True)
     ap_metadata(metadata, MetadataType.RSSI,      lambda: rssi_value          .to_bytes(1, signed=True),     rssi_present)
-    ap_metadata(metadata, MetadataType.LOCATION,  lambda: ap_location,                                       True)
     packet = (
         IP (dst  =uri[0]) /
         TCP(dport=uri[1], flags="PA") /
