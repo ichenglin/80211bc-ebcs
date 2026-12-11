@@ -12,6 +12,6 @@ class HlpPayload(Packet):
 
     fields_desc: ClassVar[list] = [
         MACField        ("identifier",  "00:00:00:00:00:00"),
-        FieldLenField   ("station_len", None, count_of="stations", fmt=FieldFormat.UINT8),
+        FieldLenField   ("station_len", None, count_of="stations", fmt=FieldFormat.UINT16),
         PacketListField ("stations",    [], HlpStation, count_from=lambda packet: packet.station_len)
     ]
