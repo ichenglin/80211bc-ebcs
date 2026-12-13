@@ -195,13 +195,12 @@ cp .env.example .env
 ### Run Application
 
 ```bash
-python3 -m <src.device|src.ap|src.destination>
+python3 -m src.ap
 ```
 
 > [!NOTE]
-> OpenWrt's default administrative shell typically runs as root,
-> so if you are logged in as the root user,
-> you do not need to prefix commands with sudo.
+> Only the [dependencies](#install-packages) required by `src.ap` are installed on OpenWrt to minimize storage usage.
+> To run the other applications, their respective dependencies must be installed separately.
 
 ## Wireshark Monitoring
 
