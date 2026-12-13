@@ -5,6 +5,7 @@ from scapy.layers.inet import IP, TCP
 from scapy.packet import Packet
 from scapy.sendrecv import sniff
 
+from modules.geo import geo_locate
 from modules.report import report_destination_listen, report_record
 from packets.record import UplinkRecord
 
@@ -13,6 +14,7 @@ load_dotenv()
 interface = os.getenv("DESTINATION_INTERFACE")
 ip        = os.getenv("DESTINATION_IP")
 port      = int(os.getenv("DESTINATION_PORT"))
+api       = os.getenv("DESTINATION_API")
 
 def destination_main() -> None:
     report_destination_listen(interface)
@@ -29,6 +31,7 @@ def destination_main() -> None:
 def destination_sniff(packet: Packet) -> None:
     if packet.haslayer(UplinkRecord):
         report_record(packet, "Captured")
+        print(geo_locate([packet], api))
 
 if __name__ == "__main__":
     destination_main()

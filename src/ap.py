@@ -1,6 +1,5 @@
 import os
 import socket
-from collections.abc import Callable
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
@@ -12,8 +11,8 @@ from scapy.sendrecv import send, sniff
 from constants.dot11 import ActionCategory, Dot11Type, ManagementSubtype
 from constants.mac import MAC_BC_FILTER
 from constants.metadata import MetadataType
-from fields.metadata import UplinkMetadata
 from modules.mac import mac_bc
+from modules.metadata import metadata_append
 from modules.report import (
     report_ap_listen,
     report_record,
@@ -26,6 +25,7 @@ from packets.uplink import BcUplink
 load_dotenv()
 
 ap_interface      = os.getenv("AP_INTERFACE")
+ap_bssid          = os.getenv("AP_BSSID")
 ap_streams        = os.getenv("AP_STREAM").split(",")
 forward_interface = os.getenv("FORWARD_INTERFACE")
 forward_enabled   = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
@@ -51,10 +51,11 @@ def ap_forward(packet: BcUplink) -> None:
     if not uri:
         return
     metadata = []
-    ap_metadata(metadata, MetadataType.TX_TIME,   lambda: packet.frame_tx_time.to_bytes(4, byteorder="big"), packet.frame_tx_time_present)
-    ap_metadata(metadata, MetadataType.COUNT,     lambda: packet.frame_count  .to_bytes(6, byteorder="big"), packet.frame_count_present)
-    ap_metadata(metadata, MetadataType.SIGNATURE, lambda: packet.frame_signature,                            True)
-    ap_metadata(metadata, MetadataType.RSSI,      lambda: rssi_value          .to_bytes(1, signed=True),     rssi_present)
+    metadata_append(metadata, MetadataType.TX_TIME,   lambda: packet.frame_tx_time.to_bytes(4, byteorder="big"), packet.frame_tx_time_present)
+    metadata_append(metadata, MetadataType.COUNT,     lambda: packet.frame_count  .to_bytes(6, byteorder="big"), packet.frame_count_present)
+    metadata_append(metadata, MetadataType.SIGNATURE, lambda: packet.frame_signature,                            True)
+    metadata_append(metadata, MetadataType.BSSID,     lambda: bytes.fromhex(ap_bssid.replace(":", "")),          True)
+    metadata_append(metadata, MetadataType.RSSI,      lambda: rssi_value          .to_bytes(1, signed=True),     rssi_present)
     packet = (
         IP (dst  =uri[0]) /
         TCP(dport=uri[1], flags="PA") /
@@ -102,11 +103,6 @@ def ap_uri(packet: BcUplink) -> tuple[str, int] | None:
         return None
     ip = socket.gethostbyname(host)
     return ip, port
-
-def ap_metadata(metadata: list[UplinkMetadata], type: MetadataType, value: Callable[[], bytes], present: bool) -> None:
-    if (not present):
-        return
-    metadata.append(UplinkMetadata(meta_type=type, meta_value=value()))
 
 if __name__ == "__main__":
     ap_main()

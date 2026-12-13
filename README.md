@@ -75,7 +75,7 @@ sudo bin/intf.sh -i <interface> [-m <monitor|managed>] [-c <channel>]
 
 Setup python virtual environment and install dependencies:
 ```bash
-sudo bin/init.sh
+bin/init.sh
 source .venv/bin/activate
 ```
 
