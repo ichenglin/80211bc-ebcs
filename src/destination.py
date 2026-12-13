@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from scapy.layers.inet import IP, TCP
+from scapy.layers.inet import TCP
 from scapy.packet import Packet
 from scapy.sendrecv import sniff
 
@@ -23,8 +23,7 @@ def destination_main() -> None:
         prn    =destination_sniff,
         store  =0,
         lfilter=(lambda packet: (
-            packet.haslayer(IP)  and packet[IP].dst    == ip and
-            packet.haslayer(TCP) and packet[TCP].dport == port
+            packet.haslayer(TCP) and (packet[TCP].dport == port)
         ))
     )
 
