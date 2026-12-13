@@ -5,6 +5,7 @@ from scapy.layers.inet import IP, TCP
 
 from constants.base import ActionValue
 from constants.metadata import MetadataType
+from objects.coord import Coordinate
 from objects.tstat import TimerStat
 from packets.base import BcBase
 from packets.payload import BcPayload
@@ -51,6 +52,15 @@ def report_record(packet: UplinkRecord, action: str) -> None:
             True,
             depth=2
         )
+
+def report_geolocate(coordinate: Coordinate, error: (str | None)) -> None:
+    print("\n[+] Geolocate Result")
+    if (error is not None):
+        report_line("Error",     error,                      True)
+    else:
+        report_line("Latitude",  coordinate.latitude,        True)
+        report_line("Longitude", coordinate.longitude,       True)
+        report_line("Accuracy",  f"{coordinate.accuracy} m", True)
 
 def report_timer(stats: defaultdict[str, TimerStat]) -> None:
     print("\n[!] Timer Report")

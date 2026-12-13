@@ -10,7 +10,7 @@ from packets.record import UplinkRecord
 
 def geo_locate(records: list[UplinkRecord], api: str) -> Coordinate:
     if (len(records) <= 0):
-        raise ValueError("No records provided")
+        raise RuntimeError("No records provided")
     # geolocate using device provided stations
     stations = records[0].hlp_payload.stations
     if (len(stations) > 0):
