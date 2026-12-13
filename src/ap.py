@@ -24,11 +24,10 @@ from packets.uplink import BcUplink
 
 load_dotenv()
 
-ap_interface      = os.getenv("AP_INTERFACE")
-ap_bssid          = os.getenv("AP_BSSID")
-ap_streams        = os.getenv("AP_STREAM").split(",")
-forward_interface = os.getenv("FORWARD_INTERFACE")
-forward_enabled   = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
+ap_interface    = os.getenv("AP_INTERFACE")
+ap_bssid        = os.getenv("AP_BSSID")
+ap_streams      = os.getenv("AP_STREAM").split(",")
+forward_enabled = (os.getenv("FORWARD_ENABLED", "false").lower() == "true")
 
 def ap_main() -> None:
     report_ap_listen()
@@ -65,7 +64,7 @@ def ap_forward(packet: BcUplink) -> None:
         )
     )
     report_record(packet, "Forwarded")
-    send(packet, iface=forward_interface, verbose=False)
+    send(packet, verbose=False)
 
 def ap_bc(packet: Packet) -> bool:
     # dot11 header
