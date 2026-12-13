@@ -45,7 +45,7 @@ This approach offers several potential advantages:
     - [Option 1: Local Startup (Recommended)](#option-1-local-startup-recommended)
     - [Option 2: Unified Configuration Interface](#option-2-unified-configuration-interface)
   - [Setup Environment](#setup-environment-1)
-  - [Run Application](#run-application-1)
+  - [Setup System Service](#setup-system-service)
 - [Wireshark Monitoring](#wireshark-monitoring)
 - [References](#references)
 
@@ -192,15 +192,28 @@ Copy and populate the `.env` file with your configuration:
 cp .env.example .env
 ```
 
-### Run Application
+### Setup System Service
+
+Copy the service initialization script to `/etc/init.d/` directory to install it as a system service:
 
 ```bash
-python3 -m src.ap
+cp bin/srvc.sh /etc/init.d/ebcs
 ```
 
-> [!NOTE]
-> Only the [dependencies](#install-packages) required by `src.ap` are installed on OpenWrt to minimize storage usage.
-> To run the other applications, their respective dependencies must be installed separately.
+Next, edit `/etc/init.d/ebcs` and replace `<repository>` with the
+**absolute path** to the root of the cloned repository, for example:
+
+```diff
+- REPOSITORY="<repository>"
++ REPOSITORY="/root/80211bc-ebcs"
+```
+
+Finally, enable the service to start automatically on boot and start it immediately:
+
+```bash
+/etc/init.d/ebcs enable
+/etc/init.d/ebcs start
+```
 
 ## Wireshark Monitoring
 
