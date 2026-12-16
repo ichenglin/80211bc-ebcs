@@ -98,10 +98,10 @@ Install the following packages using either the OpenWrt CLI or the LuCI web inte
 
 | Package        | Tested Version |
 |----------------|----------------|
+| libpcap1       | 1.10.7-r1      |
 | python3        | 3.13.18-r1     |
 | python3-dotenv | 1.0.1-r1       |
 | scapy          | 2.6.1-r1       |
-| libpcap1       | 1.10.7-r1      |
 
 The following packages are only required if you want to clone or manage the repository directly on your OpenWrt device using Git.
 
@@ -126,11 +126,11 @@ Use the package manager corresponding to your OpenWrt version:
 ```bash
 # OpenWrt 25.12+
 apk update
-apk add python3 python3-dotenv scapy git git-http
+apk add git git-http libpcap1 python3 python3-dotenv scapy
 
 # older versions
 opkg update
-opkg install python3 python3-dotenv scapy git git-http
+opkg install git git-http libpcap1 python3 python3-dotenv scapy
 ```
 
 #### Option 2: LuCI
